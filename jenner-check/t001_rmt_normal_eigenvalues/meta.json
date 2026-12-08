@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_rmt_normal_eigenvalues",
+  "source_file": "codefile/main.sas",
+  "source_blob_sha": "0430c8ab5427806c36dc5d5b8f4820f07d02caa9",
+  "source_commit": "e31a7e3471fd196ca58c50a8eb42cdecc4ee773c",
+  "notes": "Normal multivariate law block of main.sas (Random Matrix Theory, 5000 replications of 15 assets x 132 days, 95% quantile of the eigenvalues); script.sas is the author block unchanged, autoexec only caps rows"
+}

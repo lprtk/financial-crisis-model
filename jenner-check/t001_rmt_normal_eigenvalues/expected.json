@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-08T17:23:13.664047Z",
+  "_captured_run_id": "r_d4cdb7aa170240de849ab9b54ce69a09",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC IML "
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_correlation_filter",
+  "source_file": "codefile/sp500_script.sas",
+  "source_blob_sha": "d16da65dd8bc539a5358f77c3263ac8dbd0aa197",
+  "source_commit": "e31a7e3471fd196ca58c50a8eb42cdecc4ee773c",
+  "notes": "correlation500 DATA step from sp500_script.sas, run unchanged; autoexec supplies a 40-row stand-in for the Coeffcorr500 table the script builds with PROC IML"
+}
