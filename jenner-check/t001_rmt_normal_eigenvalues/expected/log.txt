@@ -1,0 +1,45 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /** Normal multivariate law **/
+5          proc iml;
+6
+7          	free lambda;
+8          	do rep=1 to 5000;
+9          		N=15;
+10         		wind=6*22;
+11         		Mean=j(1,N,0);
+12         		R=j(wind,N,0);
+13         		call randgen(R, 'NORMAL', 0.5, 1);
+14         		Cov=cov(R);
+15         		call randseed(4321);
+16         		X=RandNormal(wind, Mean, Cov);
+17         		lambda=lambda//eigval(corr(X));
+18         		C=corr(X);
+19         		do i=1 to ncol(C);
+20         			corrcoef = corrcoef // C[,i];
+21         		end;
+22         	end;
+23
+24         	title "Random Matrix Theory (Normal)";
+25         	call histogram(lambda);
+26         	call QNTL(q,lambda,0.95);
+27         	print q;
+28         	call histogram(corrcoef) density={'kernel'}
+29         		scale="count";
+30
+31         	mx=mean(X[,1]);
+32         	stdX=std(X);
+33         	print stdX;
+34
+35         	Create lambda var {lambda};
+36         		append;
+37         		close lambda;
+38
+NOTE: PROC IML 
+
+
+NOTE: PROC IML elapsed:
+  wall  20.81 seconds
+  cpu   20.67 seconds

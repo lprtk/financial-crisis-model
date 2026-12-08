@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-08T17:23:13.664845Z",
+  "_captured_run_id": "r_68d10c7b5b0c48af9e4db011e07f857c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: DATA WORK.CORRELATION500",
+    "NOTE: The data set WORK.CORRELATION500 has 32 observations and 1 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

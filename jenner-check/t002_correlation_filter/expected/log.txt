@@ -1,0 +1,31 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* small stand-in for the Coeffcorr500 table that sp500_script.sas builds with PROC IML */
+5          data Coeffcorr500;
+6          	do k=1 to 40;
+7          		CORRCOEF500 = ifn(mod(k,5)=0, 1, 0.1*mod(k,7) - 0.2);
+8          		output;
+9          	end;
+10         	drop k;
+11         run;
+NOTE: DATA WORK.COEFFCORR500
+
+
+NOTE: The data set WORK.COEFFCORR500 has 40 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+12
+13         data correlation500; set Coeffcorr500;
+14         	if CORRCOEF500 = 1 then delete;
+15         run;
+NOTE: DATA WORK.CORRELATION500
+
+
+NOTE: There were 40 observations read from the data set WORK.COEFFCORR500.
+NOTE: The data set WORK.CORRELATION500 has 32 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
